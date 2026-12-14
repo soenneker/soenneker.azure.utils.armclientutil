@@ -21,7 +21,8 @@ public sealed class ArmClientUtil : IArmClientUtil
     {
         _configuration = configuration;
         _logger = logger;
-        _client = new AsyncSingleton<ArmClient>(CreateClient);
+        _client = new AsyncSingleton<ArmClient>(this,
+            static (state, _) => new ValueTask<ArmClient>(((ArmClientUtil)state).CreateClient()));
     }
 
     private ArmClient CreateClient()
